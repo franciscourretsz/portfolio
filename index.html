@@ -8,10 +8,11 @@
     body.intro-lock{overflow:hidden}
     @keyframes introLight{0%{opacity:0;transform:translateX(-10%) scale(.86)}100%{opacity:1;transform:translateX(0) scale(1)}}@keyframes ringReveal{0%{opacity:0;transform:scale(.76) rotate(-18deg)}100%{opacity:1;transform:scale(1) rotate(0)}}@keyframes introLine{0%{width:0;opacity:0}100%{width:112px;opacity:1}}@keyframes monogramReveal{0%{opacity:0;transform:translateY(10px);filter:blur(5px)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}@keyframes introName{0%{opacity:0;transform:translateX(-50%) translateY(7px)}100%{opacity:1;transform:translateX(-50%) translateY(0)}}@keyframes introPresence{0%{transform:translateY(10px) scale(.96)}100%{transform:translateY(0) scale(1)}}
 @media(max-width:720px){.intro-mark{width:190px;height:236px}.intro-ring{width:178px;height:178px}.intro-monogram{top:48px;font-size:64px}.intro-monogram:after{top:116px;font-size:11px;letter-spacing:2.2px}}
-.brand-intro{--navy:#0b1f33;display:none;margin:0;padding:24px 12px;border:0;color:var(--navy);width:100%;height:100%;max-width:none;max-height:none;overflow:auto;pointer-events:auto;align-content:center;align-content:safe center}.brand-intro[open]{display:grid;outline:none}.brand-intro::backdrop{background:#faf7ef}.markets{position:relative;margin-top:18px;text-align:center;max-width:100%}#marketTitle{font:500 clamp(13px,3.5vw,16px)/1.5 system-ui;color:#354454;margin-bottom:20px;animation:flagIn .5s ease .9s backwards}#marketTitle span{white-space:nowrap}.markets .choices{justify-content:center}
-.choices{display:flex;align-items:center;gap:clamp(30px,6vw,54px)}
-.choices a{display:block;border:0;padding:0;background:transparent;touch-action:manipulation;animation:flagIn .58s cubic-bezier(.2,.8,.2,1) 1.15s backwards}
-.choices a+a{animation-delay:1.29s}
+.brand-intro{--navy:#0b1f33;display:none;margin:0;padding:24px 12px;border:0;color:var(--navy);width:100%;height:100%;max-width:none;max-height:none;overflow:auto;pointer-events:auto;align-content:center;align-content:safe center}.brand-intro[open]{display:grid;outline:none}.brand-intro::backdrop{background:#faf7ef}.markets{position:relative;margin-top:18px;text-align:center;max-width:100%}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3vw,26px);width:min(434px,92vw)}
+.choices a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:18px;border:0;background:transparent;touch-action:manipulation;text-decoration:none}
+.choices span{font:500 clamp(13px,3.5vw,16px)/1.45 system-ui;color:#354454;animation:flagIn .5s ease .9s backwards;text-wrap:balance}
+.choices img{animation:flagIn .58s cubic-bezier(.2,.8,.2,1) 1.15s backwards}
+.choices a+a img{animation-delay:1.29s}
 .choices img{display:block;width:clamp(72px,20vw,88px);height:auto;border-radius:4px;box-shadow:0 4px 10px #0b1f331c;transition:transform .28s ease,box-shadow .28s ease}
 @keyframes flagIn{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
 @media(hover:hover){.choices a:hover img{transform:translateY(-6px) scale(1.075);box-shadow:0 12px 19px #0b1f3333}}
@@ -19,8 +20,8 @@
 .choices a:active img{transform:scale(.94);transition-duration:.07s}
 @media(prefers-reduced-motion:reduce){.brand-intro *,.brand-intro:before,.brand-intro *:after{animation-duration:1ms!important;animation-delay:0s!important;transition:none!important}.choices a img{transform:none!important}}</style><link rel="alternate" hreflang="fr-FR" href="https://franciscourrets.com/"><link rel="alternate" hreflang="es-ES" href="https://franciscourrets.com/es/"><style>nav .market{border:1px solid #b89b5e;border-radius:4px;padding:5px 11px;font-weight:600;white-space:nowrap}header{gap:15px}nav{gap:16px}@media(max-width:1050px){header>.btn{display:none}}@media(max-width:550px){nav{gap:10px;font-size:13px}}</style></head><body><dialog autofocus class="brand-intro" id="brandIntro" aria-labelledby="marketTitle">
 <div class="intro-mark" aria-hidden="true"><div class="intro-ring"></div><div class="intro-monogram">FU</div></div>
-<div class="markets"><div id="marketTitle"><span lang="es">Elige tu mercado</span> / <span lang="fr">Choisissez votre marché</span></div>
-<div class="choices"><a href="/?marche=fr" id="chooseFR" lang="fr"><img src="/flags/fr.svg" width="88" height="66" alt="France — Français" draggable="false"></a><a href="/es/" lang="es"><img src="/flags/es.svg" width="88" height="66" alt="España — Español" draggable="false"></a></div></div></dialog>
+<div class="markets"><div id="marketTitle" hidden>France / España</div>
+<div class="choices"><a href="/?marche=fr" id="chooseFR" lang="fr"><span>Choisissez votre marché</span><img src="/flags/fr.svg" width="88" height="66" alt="France — Français" draggable="false"></a><a href="/es/" lang="es"><span>Elige tu mercado</span><img src="/flags/es.svg" width="88" height="66" alt="España — Español" draggable="false"></a></div></div></dialog>
 <script>
 (function(){
 const modal=document.getElementById('brandIntro');
